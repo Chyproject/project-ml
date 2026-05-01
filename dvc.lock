@@ -1,0 +1,34 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: venv\Scripts\python src/preprocess.py
+    deps:
+    - path: data/raw/crop_yield.csv
+      hash: md5
+      md5: 941d00d35bcfbfe05806f365e3271c25
+      size: 2014795
+    - path: src/preprocess.py
+      hash: md5
+      md5: c825acb85036e25e772b31a6e839fc6e
+      size: 700
+    outs:
+    - path: data/processed/data_clean.csv
+      hash: md5
+      md5: 415c4d83c2af73746cbeb545ad92edab
+      size: 11961866
+  train:
+    cmd: venv\Scripts\python src/train.py
+    deps:
+    - path: data/processed/data_clean.csv
+      hash: md5
+      md5: 415c4d83c2af73746cbeb545ad92edab
+      size: 11961866
+    - path: src/train.py
+      hash: md5
+      md5: 388546a300ecdad4e70916c953b73fcf
+      size: 1533
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 969b40a05be305bc68e2331b3b3edd93
+      size: 14461217

@@ -1,0 +1,15 @@
+stages:
+  preprocess:
+    cmd: venv\Scripts\python src/preprocess.py
+    deps:
+    - data/raw/crop_yield.csv
+    - src/preprocess.py
+    outs:
+    - data/processed/data_clean.csv
+  train:
+    cmd: venv\Scripts\python src/train.py
+    deps:
+    - data/processed/data_clean.csv
+    - src/train.py
+    outs:
+    - models/model.pkl
